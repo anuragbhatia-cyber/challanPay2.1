@@ -23,7 +23,6 @@ export function VerificationModal() {
   const [mobileError, setMobileError] = useState('')
   const [nameError, setNameError] = useState('')
   const [resendTimer, setResendTimer] = useState(0)
-  const [consentExpanded, setConsentExpanded] = useState(false)
   const otpRefs = useRef<(HTMLInputElement | null)[]>([])
 
   const startResendTimer = () => {
@@ -291,22 +290,8 @@ export function VerificationModal() {
                         <a href="/terms" className="text-primary underline underline-offset-2">Terms &amp; Conditions</a>
                         {' '}and{' '}
                         <a href="/privacy-policy" className="text-primary underline underline-offset-2">Privacy Policy</a>
-                        {consentExpanded ? (
-                          <>
-                            {' '}and I understand that ChallanPay is a private technology platform that provides challan-related
-                            assistance and is not a government platform or affiliated with any government authority. I am
-                            voluntarily registering to use its services for my convenience.
-                          </>
-                        ) : '…'}
-                        {' '}
-                        <button
-                          type="button"
-                          onClick={() => setConsentExpanded((v) => !v)}
-                          aria-expanded={consentExpanded}
-                          className="text-primary font-semibold"
-                        >
-                          {consentExpanded ? 'Read less' : 'Read more'}
-                        </button>
+                        . I understand that ChallanPay is a private technology platform, not a government platform, and I
+                        voluntarily choose its challan assistance services for my convenience.
                       </p>
                     )}
                   </motion.div>
