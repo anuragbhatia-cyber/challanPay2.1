@@ -62,6 +62,8 @@ type Tab = 'pending' | 'in-progress' | 'paid'
 // Hoist constant arrays outside component (rerender-no-inline-components)
 const FILTERS: Filter[] = ['all', 'online', 'court']
 
+const CONSENT_KEY = 'challanpay-consent-accepted'
+
 // Truncate a string to the first N words, appending an ellipsis if longer.
 const truncateWords = (text: string, n: number) => {
   const words = text.split(/\s+/)
@@ -80,7 +82,24 @@ export function StatusPage() {
   const selectAllInStore = useChallanStore((s) => s.selectAll)
   const setChallansInStore = useChallanStore((s) => s.setChallans)
   const submittedChallans = useChallanStore((s) => s.submittedChallans)
-  const { state, retry } = usePageState()
+  const { state: pageState, retry } = usePageState()
+  const [showConsent, setShowConsent] = useState(() => {
+    try {
+      return sessionStorage.getItem(CONSENT_KEY) !== '1'
+    } catch {
+      return true
+    }
+  })
+  // Keep the skeleton up behind the consent popup until the user accepts.
+  const state = showConsent ? 'loading' : pageState
+  const acceptConsent = () => {
+    try {
+      sessionStorage.setItem(CONSENT_KEY, '1')
+    } catch {
+      // ignore storage errors; consent still applies for this page view
+    }
+    setShowConsent(false)
+  }
   const { copy } = useCopyToClipboard()
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [detailChallan, setDetailChallan] = useState<Challan | null>(null)
@@ -1048,6 +1067,34 @@ export function StatusPage() {
                 </button>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Consent popup — shown over the loading skeleton */}
+      {showConsent && (
+        <div
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="consent-title"
+        >
+          <div className="relative w-full max-w-md bg-white rounded-2xl shadow-xl px-6 pt-7 pb-6 text-center">
+            <h3 id="consent-title" className="font-display text-lg font-bold text-text-primary mb-3">
+              Before you continue
+            </h3>
+            <p className="text-sm text-text-secondary leading-relaxed">
+              I understand that ChallanPay is a private technology platform, not a government platform, and I
+              voluntarily choose its challan assistance services for my convenience.
+            </p>
+            <button
+              type="button"
+              onClick={acceptConsent}
+              autoFocus
+              className="w-full mt-6 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-display font-semibold py-4 rounded-xl transition-colors text-sm"
+            >
+              I Accept
+            </button>
           </div>
         </div>
       )}

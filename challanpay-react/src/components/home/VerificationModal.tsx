@@ -274,6 +274,16 @@ export function VerificationModal() {
                       )}
                     </div>
 
+                    {vehicleNumber && (
+                      <p className="text-[11px] text-text-light mt-4 leading-relaxed">
+                        By continuing, I agree to{' '}
+                        <a href="/terms" className="text-primary underline underline-offset-2">Terms &amp; Conditions</a>
+                        {' '}and{' '}
+                        <a href="/privacy-policy" className="text-primary underline underline-offset-2">Privacy Policy</a>
+                        .
+                      </p>
+                    )}
+
                     <motion.button
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -284,16 +294,6 @@ export function VerificationModal() {
                       <ArrowRight className="w-4 h-4" />
                     </motion.button>
 
-                    {vehicleNumber && (
-                      <p className="text-[11px] text-text-light text-center mt-4 leading-relaxed">
-                        I understand that ChallanPay is a private technology platform, not a government platform, and I
-                        voluntarily choose its challan assistance services for my convenience. By continuing, I agree to{' '}
-                        <a href="/terms" className="text-primary underline underline-offset-2">Terms &amp; Conditions</a>
-                        {' '}and{' '}
-                        <a href="/privacy-policy" className="text-primary underline underline-offset-2">Privacy Policy</a>
-                        .
-                      </p>
-                    )}
                   </motion.div>
                 )}
 
