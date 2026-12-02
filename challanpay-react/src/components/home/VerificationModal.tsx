@@ -286,12 +286,12 @@ export function VerificationModal() {
 
                     {vehicleNumber && (
                       <p className="text-[11px] text-text-light text-center mt-4 leading-relaxed">
-                        By continuing, I agree to{' '}
+                        I understand that ChallanPay is a private technology platform, not a government platform, and I
+                        voluntarily choose its challan assistance services for my convenience. By continuing, I agree to{' '}
                         <a href="/terms" className="text-primary underline underline-offset-2">Terms &amp; Conditions</a>
                         {' '}and{' '}
                         <a href="/privacy-policy" className="text-primary underline underline-offset-2">Privacy Policy</a>
-                        . I understand that ChallanPay is a private technology platform, not a government platform, and I
-                        voluntarily choose its challan assistance services for my convenience.
+                        .
                       </p>
                     )}
                   </motion.div>

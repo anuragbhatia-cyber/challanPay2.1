@@ -37,7 +37,7 @@ export function Header() {
     )
 
   const ALL_NAV_LINKS: Array<{ label: string; href: string; badge?: string }> = [
-    { label: 'ChatAshna', href: '/challan/askashna', badge: t.header.new },
+    { label: 'ChatAshna', href: '/challan/askashna' },
     { label: 'Xpress', href: '/challanpay-xpress' },
     { label: t.header.howItWorks, href: '/#how-it-works' },
     { label: t.header.support, href: '/#support' },
@@ -263,21 +263,13 @@ export function Header() {
           )}
         </div>
 
-        {/* Mobile-only RSP quick link (hidden on RSP page itself) */}
-        {!isRSPPage && (
+        {/* Mobile-only ChatAshna quick link (hidden on the ChatAshna page itself) */}
+        {location.pathname !== '/challan/askashna' && (
           <Link
-            to="/road-smart-partners"
-            className="md:hidden ml-auto mr-1 flex items-center gap-1.5"
-            aria-label={t.header.roadSmartPartners}
+            to="/challan/askashna"
+            className="md:hidden ml-auto mr-1 text-sm font-medium text-primary"
           >
-            <img
-              src="/images/rsp-logo.webp"
-              alt={t.header.roadSmartPartners}
-              className="h-7 w-auto"
-            />
-            <span className="text-[10px] font-bold bg-gradient-to-br from-emerald-500 to-emerald-600 text-white px-1.5 py-0.5 rounded leading-none">
-              {t.header.new}
-            </span>
+            ChatAshna
           </Link>
         )}
 
