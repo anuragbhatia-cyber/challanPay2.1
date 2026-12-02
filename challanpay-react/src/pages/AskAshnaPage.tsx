@@ -5,16 +5,13 @@ import { PageTransition } from '@/components/shared/PageTransition'
 import { ScrollReveal } from '@/components/shared/ScrollReveal'
 import { cn } from '@/lib/utils'
 
-const COMMON_SEARCHES: string[] = [
-  'check challan status',
-  'pay challan online',
-  'pay court challan',
-  'challan by vehicle number',
-  'challan by DL number',
-  'pending challan check',
+const COMMON_SEARCHES: Array<{ emoji: string; text: string }> = [
+  { emoji: '🚗', text: 'Check my challans' },
+  { emoji: '📋', text: 'Track Challan Status' },
+  { emoji: '❓', text: 'ChallanPay Queries' },
 ]
 
-const FEATURED_SEARCHES = new Set<string>(['pay challan online', 'pay court challan'])
+const FEATURED_SEARCHES = new Set<string>(['Check my challans'])
 
 const TRENDING_SEARCHES: string[] = [
   'e-challan status',
@@ -145,7 +142,7 @@ export function AskAshnaPage() {
               />
             </h1>
             <p className="mt-4 font-body text-sm md:text-base text-text-secondary">
-              Worried about challans? <span className="font-semibold text-text-primary">Chat with Ashna.</span>
+              Worried about challans? <span className="font-semibold text-text-primary">ChatAshna</span>
             </p>
           </ScrollReveal>
 
@@ -306,7 +303,7 @@ export function AskAshnaPage() {
 
           <ScrollReveal delay={0.2}>
             <div className="flex flex-wrap items-center justify-center gap-2.5 md:gap-3">
-              {COMMON_SEARCHES.map((text) => {
+              {COMMON_SEARCHES.map(({ emoji, text }) => {
                 const isFeatured = FEATURED_SEARCHES.has(text)
                 return (
                   <button
@@ -318,10 +315,10 @@ export function AskAshnaPage() {
                       'font-body text-xs md:text-sm',
                       isFeatured
                         ? 'bg-white border-2 border-primary text-primary font-semibold shadow-[0_1px_2px_rgba(8,145,178,0.08)] hover:bg-primary/5 hover:shadow-md'
-                        : 'bg-white/80 border border-white text-text-primary shadow-[0_1px_2px_rgba(15,29,59,0.04)] hover:bg-white hover:shadow-md',
+                        : 'bg-white border-2 border-gray-200 text-text-primary shadow-[0_1px_2px_rgba(15,29,59,0.04)] hover:shadow-md',
                     )}
                   >
-                    <Search className={cn('w-3.5 h-3.5', isFeatured ? 'text-primary' : 'text-text-light')} />
+                    <span aria-hidden="true">{emoji}</span>
                     {text}
                   </button>
                 )
