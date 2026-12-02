@@ -136,7 +136,7 @@ export function AskAshnaPage() {
         <section className="relative z-20 max-w-[1100px] mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-8 md:pb-10 text-center">
           <ScrollReveal>
             <h1 className="relative inline-block font-display font-extrabold leading-none tracking-tight text-4xl sm:text-5xl md:text-6xl">
-              <span className="text-text-light/70">Ask </span>
+              <span className="text-text-light/70">Chat</span>
               <span className="text-text-primary">Ashna</span>
               <Sparkle
                 className="absolute -top-1 -right-4 md:-top-2 md:-right-6 w-4 h-4 md:w-5 md:h-5 text-primary"
@@ -145,7 +145,7 @@ export function AskAshnaPage() {
               />
             </h1>
             <p className="mt-4 font-body text-sm md:text-base text-text-secondary">
-              Worried about challans? <span className="font-semibold text-text-primary">Ask Ashna.</span>
+              Worried about challans? <span className="font-semibold text-text-primary">Chat with Ashna.</span>
             </p>
           </ScrollReveal>
 
@@ -174,7 +174,7 @@ export function AskAshnaPage() {
                     onChange={(e) => setMessage(e.target.value)}
                     onFocus={() => setOpen(true)}
                     placeholder="Write message"
-                    aria-label="Ask Ashna"
+                    aria-label="Chat with Ashna"
                     className="flex-1 min-w-0 bg-transparent outline-none font-body text-sm md:text-base text-text-primary placeholder:text-text-light py-3"
                   />
                   {attachment && (
