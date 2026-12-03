@@ -43,10 +43,23 @@ export function RootLayout() {
       <SkipToContent />
       <OfflineBanner />
       {/* Private-platform disclaimer ribbon */}
-      <div className="w-full bg-[#f7f7f7] border-b border-border py-1.5 md:py-2">
-        <p className="max-w-[1280px] mx-auto px-4 sm:px-6 text-center font-body text-[11px] md:text-sm font-medium text-text-primary leading-snug">
-          ChallanPay is a private challan assistance platform, not a government website or entity.
-        </p>
+      <div className="w-full bg-cyan-100 py-2 md:py-2.5 overflow-hidden">
+        {/* Two identical halves so the -50% scroll-left loop is seamless */}
+        <div className="flex w-max animate-scroll-left [animation-duration:40s] hover:[animation-play-state:paused]">
+          {[0, 1].map(half => (
+            <div key={half} className="flex shrink-0" aria-hidden={half === 1}>
+              {[0, 1, 2].map(i => (
+                <p
+                  key={i}
+                  className="shrink-0 px-10 md:px-16 whitespace-nowrap font-body text-[13px] md:text-base font-medium text-text-primary leading-snug"
+                  aria-hidden={half === 0 && i > 0 ? true : undefined}
+                >
+                  ChallanPay is a private challan assistance platform, not a government website or entity.
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
       {/* As Covered by NDTV ribbon — sits above the navbar, scrolls away with the page */}
       <div className="w-full bg-cyan-50 h-9 md:h-10 flex items-center">
