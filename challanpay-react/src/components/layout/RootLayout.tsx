@@ -43,7 +43,7 @@ export function RootLayout() {
       <SkipToContent />
       <OfflineBanner />
       {/* Private-platform disclaimer ribbon */}
-      <div className="w-full bg-amber-50 border-b border-amber-100 py-1.5 md:py-2">
+      <div className="w-full bg-[#f7f7f7] border-b border-border py-1.5 md:py-2">
         <p className="max-w-[1280px] mx-auto px-4 sm:px-6 text-center font-body text-[11px] md:text-sm font-medium text-text-primary leading-snug">
           ChallanPay is a private challan assistance platform, not a government website or entity.
         </p>
