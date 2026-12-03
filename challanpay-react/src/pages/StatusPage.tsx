@@ -62,8 +62,6 @@ type Tab = 'pending' | 'in-progress' | 'paid'
 // Hoist constant arrays outside component (rerender-no-inline-components)
 const FILTERS: Filter[] = ['all', 'online', 'court']
 
-const CONSENT_KEY = 'challanpay-consent-accepted'
-
 // Truncate a string to the first N words, appending an ellipsis if longer.
 const truncateWords = (text: string, n: number) => {
   const words = text.split(/\s+/)
@@ -83,23 +81,11 @@ export function StatusPage() {
   const setChallansInStore = useChallanStore((s) => s.setChallans)
   const submittedChallans = useChallanStore((s) => s.submittedChallans)
   const { state: pageState, retry } = usePageState()
-  const [showConsent, setShowConsent] = useState(() => {
-    try {
-      return sessionStorage.getItem(CONSENT_KEY) !== '1'
-    } catch {
-      return true
-    }
-  })
+  // Shown on every visit to the challan screen, before any results are revealed.
+  const [showConsent, setShowConsent] = useState(true)
   // Keep the skeleton up behind the consent popup until the user accepts.
   const state = showConsent ? 'loading' : pageState
-  const acceptConsent = () => {
-    try {
-      sessionStorage.setItem(CONSENT_KEY, '1')
-    } catch {
-      // ignore storage errors; consent still applies for this page view
-    }
-    setShowConsent(false)
-  }
+  const acceptConsent = () => setShowConsent(false)
   const { copy } = useCopyToClipboard()
   const [copiedId, setCopiedId] = useState<string | null>(null)
   const [detailChallan, setDetailChallan] = useState<Challan | null>(null)
