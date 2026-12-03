@@ -1084,8 +1084,8 @@ export function StatusPage() {
               Before you continue
             </h3>
             <p className="text-sm text-text-secondary leading-relaxed">
-              I understand that ChallanPay is a private technology platform, not a government platform, and I
-              voluntarily choose its challan assistance services for my convenience.
+              ChallanPay is an independent challan assistance platform and is not a government website or entity. I
+              acknowledge that the services are privately provided and voluntarily choose to avail them.
             </p>
             <button
               type="button"
@@ -1093,7 +1093,7 @@ export function StatusPage() {
               autoFocus
               className="w-full mt-6 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white font-display font-semibold py-4 rounded-xl transition-colors text-sm"
             >
-              I Accept
+              I Acknowledge &amp; Accept
             </button>
           </div>
         </div>
