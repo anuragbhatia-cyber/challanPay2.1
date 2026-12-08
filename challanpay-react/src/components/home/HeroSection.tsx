@@ -128,6 +128,19 @@ export function HeroSection() {
             Savings on Legal Fees
           </span>
         </div>
+
+        <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-center gap-3">
+          <span className="font-body text-[11px] font-semibold uppercase tracking-wider leading-snug text-gray-400 text-right">
+            Challan discovery
+            <br />
+            powered by
+          </span>
+          <img
+            src="/images/ulip-logo-full.png"
+            alt="ULIP – Unified Logistics Interface Platform"
+            className="h-9 w-auto object-contain"
+          />
+        </div>
       </div>
     </div>
   )
