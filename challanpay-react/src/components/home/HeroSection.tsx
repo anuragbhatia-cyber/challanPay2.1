@@ -129,15 +129,21 @@ export function HeroSection() {
           </span>
         </div>
 
-        <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-center gap-3">
+        <div className="mt-2 pt-1 -mb-3 md:-mb-4 border-t border-gray-100 flex items-center justify-center gap-3">
           <span className="font-body text-[11px] font-semibold uppercase tracking-wider leading-snug text-gray-400 text-right">
             Backed by
           </span>
           <img
             src="/images/meity-startup-hub-logo.png"
             alt="MeitY Startup Hub"
-            className="h-12 w-auto object-contain"
+            className="h-11 -my-1 w-auto object-contain"
           />
+          <span className="self-stretch w-px bg-gray-200 my-1.5" aria-hidden="true" />
+          <span className="font-body text-[11px] font-semibold leading-snug text-gray-500">
+            Ministry of Electronics and
+            <br />
+            Information Technology
+          </span>
         </div>
       </div>
     </div>
