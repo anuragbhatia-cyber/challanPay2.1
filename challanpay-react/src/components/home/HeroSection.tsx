@@ -129,7 +129,7 @@ export function HeroSection() {
           </span>
         </div>
 
-        <div className="mt-2 pt-1 -mb-3 md:-mb-4 border-t border-gray-100 flex items-center justify-center gap-3">
+        <div className="mt-2 pt-1 -mb-3 md:-mb-4 flex items-center justify-center gap-3">
           <img
             src="/images/meity-startup-hub-logo.png"
             alt="MeitY Startup Hub"
