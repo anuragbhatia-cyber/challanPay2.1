@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router'
-import { Menu, X, User, ChevronDown, Calendar, LogOut, Globe, Wallet, Coins } from 'lucide-react'
+import { Menu, X, User, ChevronDown, Calendar, LogOut, Globe, Wallet } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useUserStore } from '@/stores/userStore'
 import { useLanguageStore, type Language } from '@/stores/languageStore'
@@ -13,7 +13,6 @@ const LANGUAGES = [
 
 // Temporarily hide the Wallet nav entry; flip to true to restore.
 const SHOW_WALLET_NAV = true
-const WALLET_COIN_BALANCE = 600
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -175,22 +174,6 @@ export function Header() {
                 </div>
               )}
             </div>
-          )}
-
-          {/* Wallet pill — logged-in only, hidden on RSP page */}
-          {!isRSPPage && SHOW_WALLET_NAV && userName && (
-            <Link
-              to="/wallet"
-              aria-label={`Wallet: ${WALLET_COIN_BALANCE} coins`}
-              className="flex items-center gap-2 pl-1.5 pr-4 h-12 rounded-full border border-gray-200 bg-white hover:bg-gray-50 hover:shadow-sm transition-all text-sm font-semibold text-text-primary"
-            >
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-yellow-100">
-                <Coins className="w-4 h-4 text-yellow-600" strokeWidth={2.25} />
-              </span>
-              <span>
-                Wallet: <span className="tabular-nums">{WALLET_COIN_BALANCE}</span>
-              </span>
-            </Link>
           )}
 
           {/* User Profile — hidden on RSP page */}
